@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U6J Menu - النسخة العربية</title>
+    <style>
+        /* إعدادات الخط والتصميم العام */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl; /* اتجاه الكتابة عربي */
+            background-color: transparent;
+            display: flex;
+            justify-content: flex-start; /* المنيو على اليسار مثل FiveM */
+            align-items: flex-start;
+            padding: 50px;
+        }
+
+        /* حاوية المنيو الرئيسية */
+        .menu-wrapper {
+            width: 330px;
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid #8e44ad; /* لون بنفسجي احترافي */
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* --- قسم البانر (GIF المتحرك) --- */
+        .banner {
+            width: 100%;
+            height: 130px;
+            /* استبدل الرابط أدناه برابط الـ GIF الخاص بك */
+            background-image: url('https://imgur.com/a/pHFlRSl'); 
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid #8e44ad;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .banner-text {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        /* قسم الأزرار */
+        .options-container {
+            padding: 10px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        /* تنسيق الزر */
+        .option-btn {
+            background: rgba(40, 40, 40, 0.8);
+            color: #ddd;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 4px solid transparent;
+        }
+
+        .option-btn:hover {
+            background: #8e44ad;
+            color: white;
+            border-right: 4px solid #fff;
+            transform: translateX(-5px); /* حركة خفيفة عند التأشير */
+        }
+
+        .option-category {
+            font-size: 12px;
+            color: #8e44ad;
+            margin: 15px 5px 5px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* أنيميشن الدخول */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تخصيص السكرول بار (Scrollbar) */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #8e44ad; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="menu-wrapper">
+        <div class="banner">
+            <div class="banner-text">U6J MENU</div>
+        </div>
+
+        <div class="options-container">
+            <div class="option-category">أنظمة التخطي (Bypasses)</div>
+            <div class="option-btn" onclick="sendAction('bypass_all')">تفعيل كل التخطيات <span>[ON]</span></div>
+            <div class="option-btn" onclick="sendAction('bypass_osint')">تخطي OSINT</div>
+            <div class="option-btn" onclick="sendAction('bypass_reaper')">تخطي ReaperV4</div>
+
+            <div class="option-category">كشف الحمايات</div>
+            <div class="option-btn" onclick="sendAction('scan_ac')">فحص السيرفر</div>
+
+            <div class="option-category">خيارات اللاعب</div>
+            <div class="option-btn" onclick="sendAction('godmode')">الوضع الذي لا يقهر</div>
+            <div class="option-btn" onclick="sendAction('invisible')">الاختفاء الكامل</div>
+            <div class="option-btn" onclick="sendAction('heal')">علاج اللاعب</div>
+            <div class="option-btn" onclick="sendAction('kill')">انتحار</div>
+        </div>
+    </div>
+
+    <script>
+        // وظيفة لإرسال الأوامر إلى ملف الـ Lua
+        function sendAction(actionName) {
+            // ملاحظة: استبدل "U6J" باسم المورد (Resource) الخاص بك إذا لزم الأمر
+            fetch(`https://U6J/ExecuteAction`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: actionName })
+            }).then(resp => resp.json()).then(data => {
+                console.log('Action Sent: ' + actionName);
+            });
+        }
+
+        // استقبال الأوامر من اللوا (فتح/إغلاق)
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'open') {
+                document.body.style.display = 'flex';
+            } else if (event.data.type === 'close') {
+                document.body.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
